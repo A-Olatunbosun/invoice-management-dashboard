@@ -2,6 +2,10 @@
 const mobileMenuToggle = document.querySelector(".mobile-menu-toggle");
 const sidebar = document.querySelector(".sidebar");
 const closeMenuToggle = document.querySelector(".close-button");
+const invoiceDetailPanel = document.querySelector(".detail-panel");
+const closeDetailPanelBtn = document.querySelector(".close-panel");
+const dashboardOverlay = document.querySelector(".overlay");
+const viewInvoiceBtn = document.querySelector(".view-invoice");
 
 mobileMenuToggle.addEventListener("click", () => {
   sidebar.classList.add("active");
@@ -10,6 +14,23 @@ mobileMenuToggle.addEventListener("click", () => {
 closeMenuToggle.addEventListener("click", () => {
   sidebar.classList.remove("active");
 });
+
+viewInvoiceBtn.addEventListener("click", () => {
+  invoiceDetailPanel.classList.toggle("active");
+  dashboardOverlay.classList.toggle("active");
+});
+
+closeDetailPanelBtn.addEventListener("click", () => {
+  invoiceDetailPanel.classList.toggle("active");
+  dashboardOverlay.classList.toggle("active");
+});
+
+if (dashboardOverlay) {
+  dashboardOverlay.addEventListener("click", () => {
+    invoiceDetailPanel.classList.toggle("active");
+    dashboardOverlay.classList.toggle("active");
+  });
+}
 
 // // Close sidebar when clicking outside on mobile
 document.addEventListener("click", (e) => {
